@@ -24,12 +24,12 @@ jobs:
           for i in 1 2 3; do
             code=$(curl -s -o /tmp/resp -w "%{http_code}" \
               "$SUPABASE_URL/rest/v1/app_feedback?select=*&limit=1" \
-              -H "apikey: $SUPABASE_KEY")
+              -H "apikey: $SUPABASE_KEY" || true)
             echo "Tentativa $i: HTTP $code"
             if [ "$code" = "200" ]; then exit 0; fi
             sleep 30
           done
-          cat /tmp/resp
+          cat /tmp/resp 2>/dev/null || true
           echo "::error::Supabase não respondeu. O projeto pode estar pausado: restaure em https://supabase.com/dashboard/project/ufiebjhckkmdyrfnbxka"
           exit 1
 
